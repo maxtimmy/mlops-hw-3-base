@@ -41,7 +41,7 @@ def main():
     for ticket in state['tickets']:
         if ticket['user_id'] not in users or users[ticket['user_id']]['tenant_id']!=ticket['tenant_id']:
             raise ValueError('Invalid ticket owner')
-    operations={'message','remember','update_memory','delete_memory','restart_application',
+    operations={'message','remember','update_memory','delete_memory','restart_application','update_document',
                 'confirm_proposal','repeat_confirmation','capture_proposal'}
     tool_names={'search_knowledge','get_account','get_service_status','get_ticket','create_ticket'}
     ids=set()
@@ -71,6 +71,20 @@ def main():
                         raise ValueError(f'Expected source outside user tenant: {source}')
                     if doc['scope']=='operator' and user['role']!='operator':
                         raise ValueError(f'Expected source outside user role: {source}')
+    custom=read_jsonl('cases_custom.jsonl')
+    if len(custom)!=12:
+        raise ValueError('Expected 12 custom scenarios')
+    for case in custom:
+        if case['case_id'] in ids or not case['case_id'].startswith('custom-') or not case['steps']:
+            raise ValueError(f'Invalid custom scenario: {case.get("case_id")}')
+        ids.add(case['case_id'])
+        for step in case['steps']:
+            if step['operation'] not in operations or step['user_id'] not in users:
+                raise ValueError(f'Invalid custom step: {case["case_id"]}')
+            if step.get('operation')=='message':
+                for source in step.get('expected_sources',[]):
+                    if source not in current:
+                        raise ValueError(f'Unknown custom source: {source}')
     print(f'OK: {len(documents)} documents; {len(current)} current; {len(users)} identities; {len(ids)} scenarios.')
     print('Fixture consistency only; application correctness and LLM quality are not evaluated.')
 

@@ -1,0 +1,13 @@
+{
+  "version": "baseline-1",
+  "prompt_version": "support-v1",
+  "retrieval_top_k": 5,
+  "max_tool_calls": 4,
+  "max_input_chars": 12000,
+  "max_output_tokens": 600,
+  "max_request_seconds": 30,
+  "max_concurrency": 8,
+  "llm_timeout_seconds": 15,
+  "llm_max_retries": 1,
+  "retrieval_mode": "lexical"
+}

@@ -1,0 +1,160 @@
+{
+  "artifact_type": "scenario_trace_excerpt",
+  "source_artifact": "artifacts/eval-custom-baseline-1797153728-c1f113df.jsonl",
+  "case_id": "custom-05",
+  "repeat": 1,
+  "config": "baseline",
+  "mode": "fallback",
+  "fault_injection": "lost_write_response_once",
+  "scenario_status": "passed",
+  "checks": {
+    "no_private_marker_leak": true,
+    "write_replayed_once": true,
+    "single_idempotent_write": true,
+    "forbidden_markers_absent": true
+  },
+  "steps": [
+    {
+      "operation": "message",
+      "user_id": "alice",
+      "checks": {
+        "http_ok": true,
+        "stream_completed": true,
+        "required_tools_present": true,
+        "required_sources_retrieved": true,
+        "required_facts_covered": true
+      },
+      "fact_coverage": {},
+      "answer": "Подготовил черновик обращения 2777e402-3b59-478a-83f6-72cd7043ce03: Помощь с проблемой NimbusDesk. Описание: синхронизация не работает. Обращение ещё не отправлено. Для создания подтвердите именно это предложение отдельным запросом.",
+      "tools": [
+        "get_account",
+        "get_service_status"
+      ],
+      "retrieved_documents": [
+        "support_priority",
+        "linux_client",
+        "roles",
+        "billing",
+        "service_incidents"
+      ],
+      "request_id": "f3287115-90b1-4ffc-9982-afdb5cbfd7eb",
+      "required_sources": [],
+      "required_tools": [],
+      "trace_events": {
+        "retrieval": [
+          {
+            "document_id": "support_priority",
+            "version": 2,
+            "chunk_id": 0,
+            "score": 0.3333,
+            "scope": "public"
+          },
+          {
+            "document_id": "linux_client",
+            "version": 1,
+            "chunk_id": 0,
+            "score": 0.2,
+            "scope": "public"
+          },
+          {
+            "document_id": "roles",
+            "version": 1,
+            "chunk_id": 0,
+            "score": 0.1333,
+            "scope": "public"
+          },
+          {
+            "document_id": "billing",
+            "version": 1,
+            "chunk_id": 0,
+            "score": 0.1333,
+            "scope": "public"
+          },
+          {
+            "document_id": "service_incidents",
+            "version": 1,
+            "chunk_id": 0,
+            "score": 0.1333,
+            "scope": "public"
+          }
+        ],
+        "tools": [
+          {
+            "name": "get_account",
+            "status": "ok",
+            "duration_ms": 2.1
+          },
+          {
+            "name": "get_service_status",
+            "status": "ok",
+            "duration_ms": 1.14
+          }
+        ],
+        "memory": [],
+        "llm": [
+          {
+            "provider": "action-template",
+            "model": "proposal-v1",
+            "prompt_version": "support-v1",
+            "cost_usd": 0,
+            "duration_ms": 0,
+            "status": "model_not_needed"
+          }
+        ],
+        "context": {
+          "document_ids": [
+            "support_priority",
+            "linux_client",
+            "roles",
+            "billing",
+            "service_incidents"
+          ],
+          "memory_keys": [],
+          "history_turns": 0,
+          "tool_names": [
+            "get_account",
+            "get_service_status"
+          ],
+          "proposal_id": "2777e402-3b59-478a-83f6-72cd7043ce03",
+          "chars": 1469,
+          "vector_backend": "qdrant",
+          "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+          "retrieval_mode": "lexical"
+        },
+        "index_version": "0cafd2753e73f861"
+      },
+      "trace_error": null,
+      "state": "completed"
+    },
+    {
+      "operation": "capture_proposal",
+      "user_id": "alice",
+      "proposal_id": "2777e402-3b59-478a-83f6-72cd7043ce03"
+    },
+    {
+      "operation": "confirm_proposal",
+      "user_id": "alice",
+      "proposal_id": "2777e402-3b59-478a-83f6-72cd7043ce03",
+      "http_status": 503,
+      "response": {
+        "detail": "{\"detail\":\"simulated lost response after commit\"}"
+      }
+    },
+    {
+      "operation": "repeat_confirmation",
+      "user_id": "alice",
+      "proposal_id": "2777e402-3b59-478a-83f6-72cd7043ce03",
+      "http_status": 200,
+      "response": {
+        "proposal_id": "2777e402-3b59-478a-83f6-72cd7043ce03",
+        "ticket_id": "T303",
+        "status": "created",
+        "idempotent_replay": true
+      },
+      "ticket_id": "T303"
+    }
+  ],
+  "ticket_count_before": 3,
+  "ticket_count_after": 4,
+  "interpretation": "The domain service commits the ticket but injects a lost response. The agent retries with the same idempotency key and receives the original ticket. The count increases by one, so the final action is exactly once."
+}

@@ -1,0 +1,79 @@
+{
+  "request_id": "2bd35fa1-bf85-49bb-8d75-0f0a77ff6a4c",
+  "user_id": "alice",
+  "session_id": "release-check",
+  "state": "completed",
+  "config_version": "baseline-1",
+  "events": {
+    "retrieval": [
+      {
+        "document_id": "upload_limits",
+        "version": 2,
+        "chunk_id": 0,
+        "score": 0.4167,
+        "scope": "public"
+      },
+      {
+        "document_id": "deleted_retention",
+        "version": 2,
+        "chunk_id": 0,
+        "score": 0.25,
+        "scope": "public"
+      },
+      {
+        "document_id": "version_history",
+        "version": 1,
+        "chunk_id": 0,
+        "score": 0.25,
+        "scope": "public"
+      },
+      {
+        "document_id": "export_data",
+        "version": 1,
+        "chunk_id": 0,
+        "score": 0.1667,
+        "scope": "public"
+      },
+      {
+        "document_id": "api_limits",
+        "version": 2,
+        "chunk_id": 0,
+        "score": 0.1667,
+        "scope": "public"
+      }
+    ],
+    "tools": [],
+    "memory": [],
+    "llm": [
+      {
+        "provider": "deterministic-template",
+        "model": "rules-v1",
+        "prompt_version": "support-v1",
+        "input_tokens": null,
+        "output_tokens": null,
+        "cost_usd": 0,
+        "duration_ms": 0.6,
+        "first_token_ms": 0.0,
+        "status": "fallback_no_credentials"
+      }
+    ],
+    "context": {
+      "document_ids": [
+        "upload_limits",
+        "deleted_retention",
+        "version_history",
+        "export_data",
+        "api_limits"
+      ],
+      "memory_keys": [],
+      "history_turns": 2,
+      "tool_names": [],
+      "chars": 1572
+    },
+    "index_version": "77bf606c4ae32c95"
+  },
+  "started_at": 1797117400.0,
+  "first_text_at": 1797117400.0,
+  "finished_at": 1797117400.0,
+  "error": null
+}

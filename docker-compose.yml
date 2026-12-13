@@ -1,0 +1,64 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.20.0
+    volumes: ["qdrant_data:/qdrant/storage"]
+    expose: ["6333"]
+    healthcheck:
+      test: ["CMD", "bash", "-lc", "echo >/dev/tcp/127.0.0.1/6333"]
+      interval: 3s
+      timeout: 2s
+      retries: 30
+  db:
+    image: postgres:17.2
+    environment:
+      POSTGRES_DB: nimbus
+      POSTGRES_USER: nimbus
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nimbus-local}
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nimbus"]
+      interval: 3s
+      timeout: 2s
+      retries: 20
+  domain:
+    build: .
+    command: ["uvicorn", "app.domain:app", "--host", "0.0.0.0", "--port", "8001"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://nimbus:${POSTGRES_PASSWORD:-nimbus-local}@db:5432/nimbus
+      FIXTURE_PATH: /app/data/service_state.json
+    depends_on:
+      db: {condition: service_healthy}
+    expose: ["8001"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health', timeout=2)"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  app:
+    build: .
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://nimbus:${POSTGRES_PASSWORD:-nimbus-local}@db:5432/nimbus
+      DOMAIN_URL: http://domain:8001
+      KNOWLEDGE_PATH: /app/data/knowledge.jsonl
+      CONFIG_PATH: /app/config/${AGENT_CONFIG:-release}.json
+      TOKENS: ${TOKENS:-alice:local-alice,anton:local-anton,olga:local-olga,boris:local-boris}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://generativelanguage.googleapis.com/v1beta/openai}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-gemini-3.1-flash-lite}
+      VECTOR_BACKEND: qdrant
+      QDRANT_URL: http://qdrant:6333
+      EMBEDDING_MODEL: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+      FASTEMBED_CACHE_PATH: /root/.cache/fastembed
+    volumes:
+      - "fastembed_cache:/root/.cache/fastembed"
+      - "./artifacts:/app/artifacts"
+    ports: ["8000:8000"]
+    depends_on:
+      db: {condition: service_healthy}
+      domain: {condition: service_healthy}
+      qdrant: {condition: service_healthy}
+volumes:
+  pgdata:
+  qdrant_data:
+  fastembed_cache:

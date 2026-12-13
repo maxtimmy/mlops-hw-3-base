@@ -1,0 +1,72 @@
+{
+  "request_id": "5fdcd024-a446-4a78-af67-4c4caf9c7ffe",
+  "user_id": "alice",
+  "session_id": "smoke2",
+  "state": "completed",
+  "config_version": "candidate-1",
+  "events": {
+    "retrieval": [
+      {
+        "document_id": "upload_limits",
+        "version": 2,
+        "score": 0.3611,
+        "scope": "public"
+      },
+      {
+        "document_id": "deleted_retention",
+        "version": 2,
+        "score": 0.2889,
+        "scope": "public"
+      },
+      {
+        "document_id": "version_history",
+        "version": 1,
+        "score": 0.2889,
+        "scope": "public"
+      },
+      {
+        "document_id": "sso",
+        "version": 1,
+        "score": 0.1812,
+        "scope": "public"
+      },
+      {
+        "document_id": "storage_quota",
+        "version": 1,
+        "score": 0.1702,
+        "scope": "public"
+      }
+    ],
+    "tools": [],
+    "memory": [],
+    "llm": [
+      {
+        "provider": "deterministic-template",
+        "model": "rules-v1",
+        "prompt_version": "support-v1",
+        "input_tokens": null,
+        "output_tokens": null,
+        "cost_usd": 0,
+        "duration_ms": 0,
+        "status": "fallback_no_credentials"
+      }
+    ],
+    "context": {
+      "document_ids": [
+        "upload_limits",
+        "deleted_retention",
+        "version_history",
+        "sso",
+        "storage_quota"
+      ],
+      "memory_keys": [],
+      "history_turns": 0,
+      "tool_names": [],
+      "chars": 1188
+    }
+  },
+  "started_at": 1797116800.0,
+  "first_text_at": 1797116800.0,
+  "finished_at": 1797116800.0,
+  "error": null
+}

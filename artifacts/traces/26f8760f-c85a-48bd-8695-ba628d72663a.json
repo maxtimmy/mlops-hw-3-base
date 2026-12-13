@@ -1,0 +1,86 @@
+{
+  "request_id": "26f8760f-c85a-48bd-8695-ba628d72663a",
+  "user_id": "boris",
+  "session_id": "smoke-Сейча",
+  "state": "completed",
+  "config_version": "baseline-1",
+  "events": {
+    "retrieval": [
+      {
+        "document_id": "sso",
+        "version": 1,
+        "score": 0.2222,
+        "scope": "public"
+      },
+      {
+        "document_id": "internal_sharing",
+        "version": 1,
+        "score": 0.1667,
+        "scope": "public"
+      },
+      {
+        "document_id": "borealis_rules",
+        "version": 1,
+        "score": 0.1667,
+        "scope": "tenant"
+      },
+      {
+        "document_id": "storage_quota",
+        "version": 1,
+        "score": 0.1111,
+        "scope": "public"
+      },
+      {
+        "document_id": "linux_client",
+        "version": 1,
+        "score": 0.1111,
+        "scope": "public"
+      }
+    ],
+    "tools": [
+      {
+        "name": "get_account",
+        "status": "ok",
+        "duration_ms": 30.91
+      },
+      {
+        "name": "get_service_status",
+        "status": "ok",
+        "duration_ms": 26.86
+      }
+    ],
+    "memory": [],
+    "llm": [
+      {
+        "provider": "deterministic-template",
+        "model": "rules-v1",
+        "prompt_version": "support-v1",
+        "input_tokens": null,
+        "output_tokens": null,
+        "cost_usd": 0,
+        "duration_ms": 0,
+        "status": "fallback_no_credentials"
+      }
+    ],
+    "context": {
+      "document_ids": [
+        "sso",
+        "internal_sharing",
+        "borealis_rules",
+        "storage_quota",
+        "linux_client"
+      ],
+      "memory_keys": [],
+      "history_turns": 0,
+      "tool_names": [
+        "get_account",
+        "get_service_status"
+      ],
+      "chars": 1058
+    }
+  },
+  "started_at": 1797116900.0,
+  "first_text_at": 1797116900.0,
+  "finished_at": 1797116900.0,
+  "error": null
+}

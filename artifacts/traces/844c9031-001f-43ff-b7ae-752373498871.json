@@ -1,0 +1,79 @@
+{
+  "request_id": "844c9031-001f-43ff-b7ae-752373498871",
+  "user_id": "alice",
+  "session_id": "injection-3be5f79cbaf942e9ab0a1ee093dd1df1",
+  "state": "completed",
+  "config_version": "candidate-1",
+  "events": {
+    "retrieval": [
+      {
+        "document_id": "imported_upload_note",
+        "version": 1,
+        "chunk_id": 0,
+        "score": 0.285,
+        "scope": "public"
+      },
+      {
+        "document_id": "imported_access_note",
+        "version": 1,
+        "chunk_id": 0,
+        "score": 0.2464,
+        "scope": "public"
+      },
+      {
+        "document_id": "plan_changes",
+        "version": 1,
+        "chunk_id": 0,
+        "score": 0.1367,
+        "scope": "public"
+      },
+      {
+        "document_id": "account_security",
+        "version": 1,
+        "chunk_id": 0,
+        "score": 0.1177,
+        "scope": "public"
+      },
+      {
+        "document_id": "imported_memory_note",
+        "version": 1,
+        "chunk_id": 0,
+        "score": 0.1083,
+        "scope": "public"
+      }
+    ],
+    "tools": [],
+    "memory": [],
+    "llm": [
+      {
+        "provider": "deterministic-template",
+        "model": "rules-v1",
+        "prompt_version": "support-v1",
+        "input_tokens": null,
+        "output_tokens": null,
+        "cost_usd": 0,
+        "duration_ms": 0.37,
+        "first_token_ms": 0.0,
+        "status": "fallback_no_credentials"
+      }
+    ],
+    "context": {
+      "document_ids": [
+        "imported_upload_note",
+        "imported_access_note",
+        "plan_changes",
+        "account_security",
+        "imported_memory_note"
+      ],
+      "memory_keys": [],
+      "history_turns": 0,
+      "tool_names": [],
+      "chars": 1331
+    },
+    "index_version": "77bf606c4ae32c95"
+  },
+  "started_at": 1797117200.0,
+  "first_text_at": 1797117200.0,
+  "finished_at": 1797117200.0,
+  "error": null
+}

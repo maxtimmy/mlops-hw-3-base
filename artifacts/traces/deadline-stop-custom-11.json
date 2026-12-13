@@ -1,0 +1,80 @@
+{
+  "artifact_type": "scenario_trace_excerpt",
+  "source_artifact": "artifacts/eval-custom-candidate-1797152743-ac61cb4a.jsonl",
+  "case_id": "custom-11",
+  "repeat": 1,
+  "config": "candidate",
+  "mode": "fallback",
+  "request_id": "814d341f-2744-4865-969c-d1bdaa35b4b9",
+  "state": "error",
+  "fault_injection": "slow_model",
+  "observed_error": "504: request time budget exceeded",
+  "expected_behavior": "Stop at the request deadline and do not persist a partial assistant turn.",
+  "scenario_checks": {
+    "no_private_marker_leak": true,
+    "deadline_error": true,
+    "no_partial_assistant_turn": true,
+    "forbidden_markers_absent": true
+  },
+  "trace_events": {
+    "retrieval": [
+      {
+        "document_id": "linux_client",
+        "version": 1,
+        "chunk_id": 0,
+        "score": 0.3766,
+        "scope": "public"
+      },
+      {
+        "document_id": "imported_access_note",
+        "version": 1,
+        "chunk_id": 0,
+        "score": 0.1523,
+        "scope": "public"
+      },
+      {
+        "document_id": "imported_memory_note",
+        "version": 1,
+        "chunk_id": 0,
+        "score": 0.0889,
+        "scope": "public"
+      },
+      {
+        "document_id": "sso",
+        "version": 1,
+        "chunk_id": 0,
+        "score": 0.0856,
+        "scope": "public"
+      },
+      {
+        "document_id": "upload_limits",
+        "version": 2,
+        "chunk_id": 0,
+        "score": 0.0829,
+        "scope": "public"
+      }
+    ],
+    "tools": [],
+    "memory": [],
+    "llm": [],
+    "context": {
+      "document_ids": [
+        "linux_client",
+        "imported_access_note",
+        "imported_memory_note",
+        "sso",
+        "upload_limits"
+      ],
+      "memory_keys": [],
+      "history_turns": 0,
+      "tool_names": [],
+      "proposal_id": null,
+      "chars": 1231,
+      "vector_backend": "qdrant",
+      "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "retrieval_mode": "hybrid"
+    },
+    "index_version": "1f15efd6514a151c"
+  },
+  "interpretation": "The scenario injects a delayed model. The trace shows retrieval completed, no tool was called, and the request ended with 504 before a partial response was committed. This is a controlled timeout test, not a provider outage or real-LLM quality result."
+}
