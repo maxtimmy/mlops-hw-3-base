@@ -33,18 +33,30 @@ async def main_async(a):
         if not healthy: raise RuntimeError("app health check did not pass within 20 seconds")
         for level in [a.concurrency]:
             sem=asyncio.Semaphore(level)
-            # Separate 3-request warm-up, excluded from sample.
-            await asyncio.gather(*(run_one(c,sem,i) for i in range(3)))
+            # Warm the app/provider separately, then let its RPM window clear.
+            warmup=await asyncio.gather(*(run_one(c,sem,i) for i in range(3)))
+            await asyncio.sleep(60.0)
             wall_start=time.perf_counter()
-            rows=await asyncio.gather(*(run_one(c,sem,i) for i in range(30)))
+            rows=[]
+            # Pace request waves below the provider's free-tier RPM ceiling.
+            # A wave still reaches the app concurrently at the requested level.
+            interval=60.0*level/a.max_rpm
+            for offset in range(0,30,level):
+                wave_start=time.perf_counter()
+                count=min(level,30-offset)
+                wave=await asyncio.gather(*(run_one(c,sem,offset+i) for i in range(count)))
+                rows.extend(wave)
+                if offset+count<30:
+                    await asyncio.sleep(max(0.0,interval-(time.perf_counter()-wave_start)))
             wall_elapsed=time.perf_counter()-wall_start
             good=[x for x in rows if x["status"]=="success"]
             ttfts=sorted(x["ttft_s"] for x in good if x["ttft_s"] is not None)
             durations=sorted(x["duration_s"] for x in rows)
             def percentile(xs,p): return xs[min(len(xs)-1,max(0,int(__import__('math').ceil(p*len(xs))-1)))] if xs else None
             results.append({"concurrency":level,"requests":len(rows),"successes":len(good),"errors":len(rows)-len(good),"ttft_p50_s":percentile(ttfts,.5),"ttft_p95_s":percentile(ttfts,.95),"duration_p50_s":percentile(durations,.5),"duration_p95_s":percentile(durations,.95),"throughput_rps":len(rows)/wall_elapsed if wall_elapsed else 0,"wall_elapsed_s":wall_elapsed,"samples":rows})
-    path=Path("artifacts")/f"load-{a.config}-{int(time.time())}.json"; path.parent.mkdir(exist_ok=True); path.write_text(json.dumps({"config":a.config,"results":results},indent=2))
+    warmup_summary={"requests":len(warmup),"successes":sum(x["status"]=="success" for x in warmup),"errors":sum(x["status"]!="success" for x in warmup)}
+    path=Path("artifacts")/f"load-{a.config}-{int(time.time())}.json"; path.parent.mkdir(exist_ok=True); path.write_text(json.dumps({"config":a.config,"max_rpm":a.max_rpm,"warmup":warmup_summary,"results":results},indent=2))
     print(path)
 
 if __name__=="__main__":
-    p=argparse.ArgumentParser(); p.add_argument("--config",default="baseline"); p.add_argument("--concurrency",type=int,choices=[1,4,8],default=4); p.add_argument("--require-llm",action="store_true"); args=p.parse_args(); asyncio.run(main_async(args))
+    p=argparse.ArgumentParser(); p.add_argument("--config",default="baseline"); p.add_argument("--concurrency",type=int,choices=[1,4,8],default=4); p.add_argument("--max-rpm",type=int,default=8); p.add_argument("--require-llm",action="store_true"); args=p.parse_args(); asyncio.run(main_async(args))

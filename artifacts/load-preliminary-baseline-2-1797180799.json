@@ -1,0 +1,231 @@
+{
+  "config": "baseline-2",
+  "max_rpm": 8,
+  "warmup_requests": 0,
+  "results": [
+    {
+      "concurrency": 8,
+      "requests": 30,
+      "successes": 30,
+      "errors": 0,
+      "ttft_p50_s": 2.0991117080000024,
+      "ttft_p95_s": 11.128098958999992,
+      "duration_p50_s": 2.252553749999997,
+      "duration_p95_s": 11.255193291999994,
+      "throughput_rps": 0.16221793378386418,
+      "wall_elapsed_s": 184.93639575,
+      "samples": [
+        {
+          "status": "success",
+          "http_status": 200,
+          "error": null,
+          "ttft_s": 4.4090422920000005,
+          "duration_s": 4.548116
+        },
+        {
+          "status": "success",
+          "http_status": 200,
+          "error": null,
+          "ttft_s": 3.2811013329999996,
+          "duration_s": 3.3601321670000006
+        },
+        {
+          "status": "success",
+          "http_status": 200,
+          "error": null,
+          "ttft_s": 1.7753636250000002,
+          "duration_s": 1.8750425000000002
+        },
+        {
+          "status": "success",
+          "http_status": 200,
+          "error": null,
+          "ttft_s": 2.2071598750000003,
+          "duration_s": 2.2752416670000004
+        },
+        {
+          "status": "success",
+          "http_status": 200,
+          "error": null,
+          "ttft_s": 1.8501337080000002,
+          "duration_s": 1.946096417
+        },
+        {
+          "status": "success",
+          "http_status": 200,
+          "error": null,
+          "ttft_s": 1.973836667,
+          "duration_s": 2.0964209169999997
+        },
+        {
+          "status": "success",
+          "http_status": 200,
+          "error": null,
+          "ttft_s": 2.097069792,
+          "duration_s": 2.229062834
+        },
+        {
+          "status": "success",
+          "http_status": 200,
+          "error": null,
+          "ttft_s": 2.536253542,
+          "duration_s": 2.661489125
+        },
+        {
+          "status": "success",
+          "http_status": 200,
+          "error": null,
+          "ttft_s": 4.355984750000005,
+          "duration_s": 4.441697042000001
+        },
+        {
+          "status": "success",
+          "http_status": 200,
+          "error": null,
+          "ttft_s": 2.0276385410000017,
+          "duration_s": 2.1197950829999996
+        },
+        {
+          "status": "success",
+          "http_status": 200,
+          "error": null,
+          "ttft_s": 11.128098958999992,
+          "duration_s": 11.255193291999994
+        },
+        {
+          "status": "success",
+          "http_status": 200,
+          "error": null,
+          "ttft_s": 1.711673709000003,
+          "duration_s": 1.8177972920000016
+        },
+        {
+          "status": "success",
+          "http_status": 200,
+          "error": null,
+          "ttft_s": 1.668852874999999,
+          "duration_s": 1.778845000000004
+        },
+        {
+          "status": "success",
+          "http_status": 200,
+          "error": null,
+          "ttft_s": 1.9767054579999979,
+          "duration_s": 2.083303833000002
+        },
+        {
+          "status": "success",
+          "http_status": 200,
+          "error": null,
+          "ttft_s": 2.0991117080000024,
+          "duration_s": 2.252553749999997
+        },
+        {
+          "status": "success",
+          "http_status": 200,
+          "error": null,
+          "ttft_s": 2.1423333749999998,
+          "duration_s": 2.3022376249999965
+        },
+        {
+          "status": "success",
+          "http_status": 200,
+          "error": null,
+          "ttft_s": 2.5191953749999954,
+          "duration_s": 2.6258879589999964
+        },
+        {
+          "status": "success",
+          "http_status": 200,
+          "error": null,
+          "ttft_s": 1.760092916000005,
+          "duration_s": 1.8558009160000069
+        },
+        {
+          "status": "success",
+          "http_status": 200,
+          "error": null,
+          "ttft_s": 11.532354791999992,
+          "duration_s": 11.628795541999992
+        },
+        {
+          "status": "success",
+          "http_status": 200,
+          "error": null,
+          "ttft_s": 1.8542340829999944,
+          "duration_s": 1.965358957999996
+        },
+        {
+          "status": "success",
+          "http_status": 200,
+          "error": null,
+          "ttft_s": 1.3744869169999987,
+          "duration_s": 1.473022874999998
+        },
+        {
+          "status": "success",
+          "http_status": 200,
+          "error": null,
+          "ttft_s": 1.6154537500000004,
+          "duration_s": 1.6955257909999943
+        },
+        {
+          "status": "success",
+          "http_status": 200,
+          "error": null,
+          "ttft_s": 1.6804825829999999,
+          "duration_s": 1.8314369579999976
+        },
+        {
+          "status": "success",
+          "http_status": 200,
+          "error": null,
+          "ttft_s": 1.9288352920000023,
+          "duration_s": 2.019354708999998
+        },
+        {
+          "status": "success",
+          "http_status": 200,
+          "error": null,
+          "ttft_s": 2.3456889169999897,
+          "duration_s": 2.425441207999995
+        },
+        {
+          "status": "success",
+          "http_status": 200,
+          "error": null,
+          "ttft_s": 2.201820667000021,
+          "duration_s": 2.3074946670000145
+        },
+        {
+          "status": "success",
+          "http_status": 200,
+          "error": null,
+          "ttft_s": 3.3917327499999885,
+          "duration_s": 3.4052155830000004
+        },
+        {
+          "status": "success",
+          "http_status": 200,
+          "error": null,
+          "ttft_s": 3.3917909999999836,
+          "duration_s": 3.4104571669999757
+        },
+        {
+          "status": "success",
+          "http_status": 200,
+          "error": null,
+          "ttft_s": 2.2342337089999944,
+          "duration_s": 2.3319002920000003
+        },
+        {
+          "status": "success",
+          "http_status": 200,
+          "error": null,
+          "ttft_s": 4.837087749999995,
+          "duration_s": 4.92139499999999
+        }
+      ]
+    }
+  ]
+}
